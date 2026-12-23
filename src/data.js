@@ -29,8 +29,16 @@ export const profile = {
 export const experience = [
   {
     company: 'Acelucid Technologies Private Limited',
-    title: 'Software Engineer II (Apr 2024 – Sep 2026) · Software Engineer I (Nov 2021 – Mar 2024)',
-    period: 'Nov 2021 – Sep 2026',
+    title: 'Software Engineer II (Apr 2024 – Present) · Software Engineer I (Nov 2021 – Mar 2024)',
+    period: 'Nov 2021 – Present',
+    year: '2021',
+    now: true,
+    headline: 'Became a software engineer: .NET, Azure and AWS. Promoted to Software Engineer II in April 2024.',
+    stages: [
+      ['Warehouse Management System', 'Nov 2021 – Apr 2023'],
+      ['Healthcare Support System', 'Apr 2023 – Present'],
+      ['AWS & Frontend Client Engagements', 'Alongside'],
+    ],
     points: [
       'Healthcare Support System: designed REST APIs on Azure published through API Management with OAuth2/JWT and Entra ID; built event-driven integrations with Azure Functions and Service Bus (retry policies, dead-letter handling, correlation-ID logging)',
       'Set up Application Insights dashboards and alerts for proactive production monitoring; centralised secrets in Azure Key Vault; integrated Identity Server authentication',
@@ -60,14 +68,18 @@ export const experience = [
   {
     company: 'Eureka Outsourcing Solutions Private Limited',
     title: 'Customer Service Representative',
-    period: 'Apr 2021 – Oct 2021',
+    period: 'Mar 2021 – Oct 2021',
+    year: '2021',
+    headline: 'Handled client requests for APIs and worked with the technical team to deliver them.',
     points: ['Managed client email communication for API requests, gathering requirements and coordinating with the technical team through to resolution'],
     tech: [],
   },
   {
-    company: 'Aurum E-Serve LLP',
+    company: 'Cogent E-Services',
     title: 'Customer Support Associate',
-    period: 'Jun 2019 – Mar 2021',
+    period: 'May 2019 – Mar 2021',
+    year: '2019',
+    headline: 'My first job: payment reconciliation and client communication.',
     points: [
       'Performed payment gateway reconciliation, matching transactions against internal records and resolving discrepancies',
       'Managed internal and client email communication, tracking requests and following up to closure',
@@ -81,6 +93,9 @@ export const education = [
     degree: 'Bachelor of Computer Applications (BCA)',
     institution: 'Dewan Institute of Management Studies',
     period: '2016 – 2019',
+    year: '2019',
+    note: 'Left in the final year',
+    headline: 'Left my BCA in the final year and started working.',
   },
 ]
 
@@ -167,4 +182,38 @@ export const projects = [
     repoUrl: 'https://github.com/AnmolTitoriya/QRinator',
     liveUrl: 'https://anmoltitoriya.github.io/QRinator/',
   },
+]
+
+// The featured project: the owner's own product, live at ipaudiophile.in.
+export const featured = {
+  title: 'ipAudiophile',
+  url: 'https://ipaudiophile.in',
+  description:
+    'A marketplace for music players of every brand, turntables, vinyl, DACs and headphones, bought and sold across India, with every listing checked by a person. It also runs a repair service, a community feed and playlists.',
+  role: 'My own product. I designed, built and run all of it: the API, the website, the mobile app and the server it runs on.',
+  inside: [
+    'A modular monolith in .NET 10, with an outbox and inbox for events between modules',
+    'Its own sign-in server (OpenIddict) for the website and the mobile app',
+    'Semantic search with a local model',
+    'Live notifications over SSE, and push alerts to phones',
+    'A server-rendered Next.js storefront with structured data for search engines and AI answers',
+    'Self-hosted on one AWS Lightsail server: Docker Compose, Caddy, Cloudflare, nightly backups to S3',
+  ],
+  readouts: [
+    ['Backend', '.NET 10 · PostgreSQL'],
+    ['Web', 'Next.js 16 · React 19'],
+    ['App', 'Expo (React Native)'],
+    ['Hosting', 'Lightsail · Docker · Cloudflare'],
+  ],
+  tags: ['.NET 10', 'ASP.NET Core', 'PostgreSQL', 'Next.js 16', 'React 19', 'Expo', 'Docker', 'Caddy', 'Cloudflare', 'AWS'],
+}
+
+// The page's sections, in order: the now-playing bar steps through these as tracks.
+export const tracks = [
+  { id: 'home', label: 'Intro' },
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Journey' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'projects', label: 'Work' },
+  { id: 'contact', label: 'Contact' },
 ]

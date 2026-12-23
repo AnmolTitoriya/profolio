@@ -1,24 +1,45 @@
-import Reveal from './Reveal'
+import SectionTitle from './SectionTitle'
 
-export default function About({ profile }) {
+export default function About({ profile, education }) {
+  const specs = [
+    ['Role', profile.role],
+    ['Stack', profile.stack.join(' · ')],
+    ['Location', profile.location],
+    ['Availability', profile.availability],
+    ...education.map((e) => ['Education', `${e.degree}, ${e.institution} (${e.period}${e.note ? `, ${e.note.toLowerCase()}` : ''})`]),
+  ]
+
   return (
-    <section id="about" className="mx-auto max-w-5xl px-6 py-10">
-      <Reveal>
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-rust">About</h2>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-700">{profile.about}</p>
+    <section id="about" className="section" aria-labelledby="about-title">
+      <div className="wrap about">
+        <div>
+          <SectionTitle id="about-title">About</SectionTitle>
+          <p className="about__text">{profile.about}</p>
+          <h3 className="mono" style={{ margin: '4.8rem 0 0', color: 'var(--muted)' }}>
+            What I focus on
+          </h3>
+          <ul className="focus">
+            {profile.focusAreas.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
 
-        <h3 className="mt-8 text-sm font-semibold text-neutral-900">What I focus on</h3>
-        <ul className="mt-3 grid max-w-2xl gap-2 sm:grid-cols-2">
-          {profile.focusAreas.map((item) => (
-            <li key={item} className="flex gap-2 text-neutral-700">
-              <span className="text-rust" aria-hidden="true">
-                &bull;
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </Reveal>
+        <aside className="panel specs brackets" aria-label="At a glance">
+          <p className="specs__title mono">
+            <i className="led" aria-hidden="true" />
+            Spec sheet
+          </p>
+          <dl>
+            {specs.map(([label, value]) => (
+              <div className="specs__row" key={label + value}>
+                <dt className="mono">{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
+      </div>
     </section>
   )
 }

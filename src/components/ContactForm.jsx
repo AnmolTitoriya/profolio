@@ -1,8 +1,5 @@
 import { useState } from 'react'
 
-const inputClasses =
-  'rounded-lg border border-neutral-900/10 bg-neutral-900/5 px-4 py-2.5 text-neutral-900 placeholder:text-neutral-500 transition focus:border-rust focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust'
-
 export default function ContactForm({ email }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
 
@@ -11,6 +8,7 @@ export default function ContactForm({ email }) {
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
+  // No server: the form opens the visitor's email app with the message filled in.
   function handleSubmit(e) {
     e.preventDefault()
     const subject = encodeURIComponent(`Portfolio contact from ${form.name}`)
@@ -19,38 +17,32 @@ export default function ContactForm({ email }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-8 flex max-w-md flex-col gap-4">
-      <input
-        required
-        name="name"
-        value={form.name}
-        onChange={handleChange}
-        placeholder="Your name"
-        className={inputClasses}
-      />
-      <input
-        required
-        type="email"
-        name="email"
-        value={form.email}
-        onChange={handleChange}
-        placeholder="Your email"
-        className={inputClasses}
-      />
-      <textarea
-        required
-        name="message"
-        value={form.message}
-        onChange={handleChange}
-        placeholder="Message"
-        rows={4}
-        className={inputClasses}
-      />
-      <button
-        type="submit"
-        className="rounded-lg bg-rust px-5 py-2.5 font-medium text-cream transition hover:bg-rust/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
-      >
+    <form onSubmit={handleSubmit} className="form brackets">
+      <p className="form__title mono">
+        <i className="led" aria-hidden="true" />
+        Send a message
+      </p>
+      <div className="field">
+        <label className="mono" htmlFor="cf-name">
+          Your name
+        </label>
+        <input id="cf-name" required name="name" autoComplete="name" value={form.name} onChange={handleChange} />
+      </div>
+      <div className="field">
+        <label className="mono" htmlFor="cf-email">
+          Your email
+        </label>
+        <input id="cf-email" required type="email" name="email" autoComplete="email" value={form.email} onChange={handleChange} />
+      </div>
+      <div className="field">
+        <label className="mono" htmlFor="cf-message">
+          Message
+        </label>
+        <textarea id="cf-message" required name="message" rows={4} value={form.message} onChange={handleChange} />
+      </div>
+      <button type="submit" className="btn btn--fill">
         Send Message
-      </button>    </form>
+      </button>
+    </form>
   )
 }
