@@ -197,6 +197,7 @@ export const featured = {
     'Semantic search with a local model',
     'Live notifications over SSE, and push alerts to phones',
     'A server-rendered Next.js storefront with structured data for search engines and AI answers',
+    'A home page whose player changes every 7 seconds between four real music players, each drawing its own Now Playing screen, with a random swap effect',
     'Self-hosted on one AWS Lightsail server: Docker Compose, Caddy, Cloudflare, nightly backups to S3',
   ],
   readouts: [

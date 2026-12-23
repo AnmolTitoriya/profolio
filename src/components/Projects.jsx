@@ -10,7 +10,7 @@ import SectionTitle from './SectionTitle'
 // Real screenshots of each featured project: a desktop view, and a smaller piece layered over it.
 const SHOTS = {
   ipaudiophile: {
-    desk: { src: homeShot, width: 1600, height: 1000, alt: 'The ipaudiophile.in home page: the ipAudiophile wordmark on electric blue, with a music player showing the newest listing.' },
+    desk: { src: homeShot, width: 1600, height: 1000, alt: 'The ipaudiophile.in home page: the ipAudiophile wordmark on electric blue, with a music player in front of it showing the song it is playing.' },
     small: { src: mobileShot, width: 560, height: 1212, alt: 'The same home page on a phone.', kind: 'phone' },
   },
   qrinator: {
