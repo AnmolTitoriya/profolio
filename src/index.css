@@ -714,32 +714,111 @@ li {
   border-radius: 50%;
   transform: translateY(-0.1rem);
 }
-.specs {
-  padding: 2.8rem 3rem;
+/* Spec sheet as a cassette J-card: cream card stock, a spine, a stripe band and ruled track lines. The card is the same paper in both
+   themes (like the contact panel), so its ink colours are fixed and checked against the paper (ink 14:1, faded ink 6.4:1, track numbers 6:1). */
+.jcard {
+  --paper: #f3ead7;
+  --paper-2: #e8dcc2;
+  --ink: #1c1a16;
+  --ink-2: #5a5346;
+  --rule: #c9d6e4;
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: var(--r);
+  box-shadow: 0 0.2rem 0 rgba(0, 0, 0, 0.25), 0 2.4rem 4.8rem -2.4rem rgba(0, 0, 0, 0.6);
+  overflow: hidden;
 }
-.specs__title {
+.jcard__spine {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 0;
+  padding: 2rem 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  align-items: center;
+  font-size: 1.15rem;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  border-left: 1px dashed rgba(28, 26, 22, 0.3); /* the fold, on the right once rotated */
+}
+.jcard__spine span:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.jcard__face {
+  padding: 0 2.8rem 2.4rem;
+}
+.jcard__band {
+  height: 1.4rem;
+  margin: 0 -2.8rem 2.2rem;
+  background: linear-gradient(#d7102a 0 33%, #e8a33d 0 66%, #2d5bd8 0);
+}
+.jcard__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1.6rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 2px solid var(--ink);
+}
+.jcard__title {
+  margin: 0;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.jcard__meta {
+  margin: 0;
+  color: var(--ink-2);
+}
+.jcard__side {
+  margin-top: 2.2rem;
+}
+.jcard__sidename {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  margin: 0 0 1.6rem;
-  color: var(--hud);
+  gap: 1rem;
+  margin: 0 0 0.4rem;
+  color: var(--ink-2);
 }
-.specs dl {
+.jcard__sideletter {
+  padding: 0.3rem 0.7rem;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 0.2rem;
+}
+.jcard dl {
   margin: 0;
 }
-.specs__row {
+.jcard__row {
   display: grid;
-  gap: 0.4rem;
-  padding: 1.6rem 0;
-  border-top: 1px solid var(--hair);
+  gap: 0.2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--rule);
 }
-.specs dt {
-  color: var(--muted);
+.jcard__row:last-child {
+  border-bottom: 0;
 }
-.specs dd {
-  margin: 0;
+.jcard dt {
+  display: flex;
+  gap: 1rem;
+  color: var(--ink-2);
+}
+.jcard__track {
+  min-width: 2.2rem;
+  color: #b00d22;
+  font-weight: 600;
+}
+.jcard dd {
+  margin: 0 0 0 3.2rem;
   font-size: 1.7rem;
   font-weight: 500;
+  line-height: 1.45;
 }
 
 /* Journey: chapters on a signal line, oldest first; the current one is lit. Each opens on click. */
@@ -1617,9 +1696,20 @@ li {
   .chapter__inner {
     padding-left: 2.8rem;
   }
-  .specs,
   .form {
     padding: 2.2rem 2rem;
+  }
+  .jcard {
+    grid-template-columns: 3.6rem minmax(0, 1fr);
+  }
+  .jcard__face {
+    padding: 0 2rem 2rem;
+  }
+  .jcard__band {
+    margin: 0 -2rem 2rem;
+  }
+  .jcard dd {
+    margin-left: 0;
   }
   .readouts {
     grid-template-columns: minmax(0, 1fr);

@@ -1,13 +1,13 @@
 import SectionTitle from './SectionTitle'
 
 export default function About({ profile, education }) {
-  const specs = [
+  const sideA = [
     ['Role', profile.role],
     ['Stack', profile.stack.join(' · ')],
     ['Location', profile.location],
     ['Availability', profile.availability],
-    ...education.map((e) => ['Education', `${e.degree}, ${e.institution} (${e.period}${e.note ? `, ${e.note.toLowerCase()}` : ''})`]),
   ]
+  const sideB = education.map((e) => ['Degree', `${e.degree}, ${e.institution} (${e.period}${e.note ? `, ${e.note.toLowerCase()}` : ''})`])
 
   return (
     <section id="about" className="section" aria-labelledby="about-title">
@@ -25,21 +25,44 @@ export default function About({ profile, education }) {
           </ul>
         </div>
 
-        <aside className="panel specs brackets" aria-label="At a glance">
-          <p className="specs__title mono">
-            <i className="led" aria-hidden="true" />
-            Spec sheet
+        {/* The spec sheet is a cassette J-card: the folded paper insert of a tape case, with a spine and two sides. */}
+        <aside className="jcard" aria-label="At a glance">
+          <p className="jcard__spine mono" aria-hidden="true">
+            <span>{profile.name}</span>
+            <span>Spec sheet</span>
           </p>
-          <dl>
-            {specs.map(([label, value]) => (
-              <div className="specs__row" key={label + value}>
-                <dt className="mono">{label}</dt>
-                <dd>{value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="jcard__face">
+            <div className="jcard__band" aria-hidden="true" />
+            <div className="jcard__head">
+              <p className="jcard__title">Spec sheet</p>
+              <p className="jcard__meta mono">Type II · 7 yrs</p>
+            </div>
+            <JCardSide side="A" name="Work" rows={sideA} />
+            <JCardSide side="B" name="Education" rows={sideB} />
+          </div>
         </aside>
       </div>
     </section>
+  )
+}
+
+function JCardSide({ side, name, rows }) {
+  return (
+    <div className="jcard__side">
+      <p className="jcard__sidename mono">
+        <span className="jcard__sideletter">Side {side}</span> {name}
+      </p>
+      <dl>
+        {rows.map(([label, value], i) => (
+          <div className="jcard__row" key={label + value}>
+            <dt className="mono">
+              <span className="jcard__track" aria-hidden="true">{side}{i + 1}</span>
+              {label}
+            </dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
   )
 }

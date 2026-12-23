@@ -29,6 +29,7 @@ The idea: the page is a hi-fi player. The hero is the front panel, and every sec
 - **`.brackets`:** corner brackets drawn as eight 1px backgrounds. With `.lock`, they move in and light up on hover or focus.
 - **`.panel`:** a surface with a hairline border.
 - **`.chip`:** mono tags.
+- **`.jcard`:** the About spec sheet as a cassette J-card (the paper insert of a tape case): cream card stock in both themes, a spine with the name, a red-amber-blue stripe band, and Side A (work) and Side B (education) with numbered track lines. It is type and rules only, not a drawing of a cassette.
 - **`.btn`:** buttons in four styles: `--fill` (blue `#2D5BD8`), `--ghost`, `--white`, `--outline-white`.
 - **`NowPlaying`:** a fixed bar that appears once the hero has scrolled away.
   It shows the current section as a track (n/6), has previous and next buttons, a scroll-progress line, the tracklist and the theme toggle.
