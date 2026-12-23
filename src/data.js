@@ -6,7 +6,7 @@ export const profile = {
   tagline:
     "I build .NET APIs and event-driven systems on AWS for healthcare, finance and logistics clients.",
   about:
-    "I'm a .NET engineer with 7 years of professional experience, 5 of them in software engineering, building REST APIs, event-driven integrations, and cloud services. Most of my production work runs on AWS: Lambda functions, API Gateway, SQS and SNS, S3, ECS and ECR, and RDS for SQL Server, provisioned with Terraform and CDK. I design systems end to end, from service boundaries and data models to deployment, and build the Angular and React frontends on top. I also review code and mentor junior engineers. Outside work I did the full system design for ipAudiophile and ipAudioPlayer, and built their UIs with AI tools. Immediate joiner, open to Noida/NCR, Bengaluru, and remote roles.",
+    "I'm a .NET engineer with 7 years of professional experience, 5 of them in software engineering, building REST APIs, event-driven integrations, and cloud services. Most of my production work runs on AWS: Lambda functions, API Gateway, SQS and SNS, S3, ECS and ECR, and RDS for SQL Server, provisioned with Terraform and CDK. I also build the Angular and React frontends, review code and mentor junior engineers. Outside work I did the full system design for ipAudiophile and ipAudioPlayer, and built their UIs with AI tools. Immediate joiner, open to Noida/NCR, Bengaluru, and remote roles.",
   focusAreas: [
     'REST APIs and event-driven integrations in .NET / C# on AWS',
     'Lambda functions with SQS, SNS and API Gateway; services on ECS and ECR',
