@@ -1536,15 +1536,8 @@ li {
   .hero__frame {
     display: none;
   }
-  /* three columns still, so "Scroll" stays in the centre with the availability line hidden; the level meter clips in its own column */
+  /* the stacked hero is taller than a phone screen, so "Scroll" and the level meter would sit out of view below it: leave them out */
   .hero__foot {
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    gap: 1.2rem;
-  }
-  .hero__foot .spectrum {
-    overflow: hidden;
-  }
-  .hero__foot > :last-child {
     display: none;
   }
   .feature--flip .feature__text {
