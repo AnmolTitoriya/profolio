@@ -12,7 +12,7 @@ export default function Contact({ profile }) {
               <span className="closing__script">touch.</span>
             </h2>
             <p className="contact__lede">
-              Have a role, project, or idea you'd like to discuss? Reach out directly or send a message below.
+              Hiring, or have a project in mind? Email me, call, or use the form below.
             </p>
             <div className="reach">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>

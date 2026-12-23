@@ -148,7 +148,7 @@ export default function Hero({ profile, featured, tracks, current }) {
                   {String(screen + 1).padStart(2, '0')} / {String(SCREENS.length).padStart(2, '0')}
                 </span>
               </div>
-              <div className="deck__track">{featured.title}: my own product, built and run end to end</div>
+              <div className="deck__track">{featured.title}: my own product, live at ipaudiophile.in</div>
               <div className="deck__progress" style={{ '--cycle': `${CYCLE_MS}ms` }}>
                 {!reduced && <i key={screen} />}
               </div>
