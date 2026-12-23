@@ -6,7 +6,7 @@ import Hero from './components/Hero'
 import NowPlaying from './components/NowPlaying'
 import Projects from './components/Projects'
 import Skills from './components/Skills'
-import { education, experience, featured, profile, projects, skillGroups, tracks } from './data'
+import { education, experience, featured, ipaudioplayer, profile, projects, qrinator, skillGroups, tracks } from './data'
 
 // Which section is on screen (the "track" playing), and whether the hero has been scrolled past.
 function useDeck() {
@@ -50,7 +50,7 @@ export default function App() {
         <About profile={profile} education={education} />
         <Experience experience={experience} education={education} />
         <Skills skillGroups={skillGroups} />
-        <Projects featured={featured} projects={projects} />
+        <Projects featured={[featured, qrinator, ipaudioplayer]} projects={projects} />
         <Contact profile={profile} />
       </main>
       <NowPlaying tracks={tracks} current={current} visible={pastHero} />

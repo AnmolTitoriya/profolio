@@ -43,6 +43,6 @@ The idea: the page is a hi-fi player. The hero is the front panel, and every sec
 
 ## Rules
 
-- Images are real screenshots of ipaudiophile.in only. They have EXIF provenance in `src/assets/work`. No CSS-drawn pictures.
+- Images are real screenshots or store art of the featured projects only (ipaudiophile.in, QRinator, ipAudioPlayer). They have EXIF provenance in `src/assets/work`. No CSS-drawn pictures.
 - Icons are hand-drawn SVG strokes in `Icons.jsx`, all with the same 1.6px stroke. No emoji.
 - Keep the CV text in `src/data.js` word for word. Add new facts only when they are true.

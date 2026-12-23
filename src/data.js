@@ -173,20 +173,15 @@ export const projects = [
     repoUrl: '',
     liveUrl: '',
   },
-  {
-    title: 'QRinator',
-    description:
-      'A kraft-paper styled QR code tag generator with customizable patterns, corner marks, colors, and center marks, exportable as PNG, SVG, or image.',
-    role: 'Personal project, built solo end-to-end.',
-    tags: ['JavaScript', 'HTML', 'CSS'],
-    repoUrl: 'https://github.com/AnmolTitoriya/QRinator',
-    liveUrl: 'https://anmoltitoriya.github.io/QRinator/',
-  },
 ]
 
 // The featured project: the owner's own product, live at ipaudiophile.in.
 export const featured = {
+  key: 'ipaudiophile',
   title: 'ipAudiophile',
+  wordmark: ['ipAudio', 'phile'],
+  status: 'Live at ipaudiophile.in',
+  cta: 'Visit ipaudiophile.in',
   url: 'https://ipaudiophile.in',
   description:
     'A marketplace for music players of every brand, turntables, vinyl, DACs and headphones, bought and sold across India, with every listing checked by a person. It also runs a repair service, a community feed and playlists.',
@@ -217,3 +212,60 @@ export const tracks = [
   { id: 'projects', label: 'Work' },
   { id: 'contact', label: 'Contact' },
 ]
+
+// The second featured project: a personal tool, live on GitHub Pages with public code.
+export const qrinator = {
+  key: 'qrinator',
+  title: 'QRinator',
+  wordmark: ['QR', 'inator'],
+  status: 'Live on GitHub Pages',
+  cta: 'Try QRinator',
+  url: 'https://anmoltitoriya.github.io/QRinator/',
+  repoUrl: 'https://github.com/AnmolTitoriya/QRinator',
+  description:
+    'A kraft-paper styled QR code tag generator with customizable patterns, corner marks, colors, and center marks, exportable as PNG, SVG, or image.',
+  role: 'Personal project, built solo end-to-end.',
+  inside: [
+    'Encodes in the browser, with no server',
+    'QR encoding by QRGenerator, my own .NET module compiled to WebAssembly (Blazor), with the qrcode-generator library as an instant fallback',
+    'Three patterns (classic, rounded, dots), two corner styles, and any ink and paper colours',
+    'A centre mark from your own image or a set of quick icons; error correction goes up so the code still scans',
+    'Downloads as a tag, as SVG, or as PNG or JPEG with a quality setting',
+    'Every tag is stamped with the date and a serial number',
+  ],
+  readouts: [
+    ['Frontend', 'HTML · CSS · JavaScript'],
+    ['Encoder', '.NET · Blazor WebAssembly'],
+    ['Exports', 'Tag · SVG · PNG · JPEG'],
+    ['Hosting', 'GitHub Pages'],
+  ],
+  tags: ['JavaScript', 'HTML', 'CSS', 'C#', 'Blazor WebAssembly'],
+}
+
+// The third featured project: a native Android app on Google Play. Its code is private.
+export const ipaudioplayer = {
+  key: 'ipaudioplayer',
+  title: 'ipAudioPlayer',
+  wordmark: ['ipAudio', 'Player'],
+  status: 'On Google Play',
+  cta: 'Get it on Google Play',
+  url: 'https://play.google.com/store/apps/details?id=com.ipaudio.player',
+  description:
+    'A native Android music player with a classic touch-wheel design: a wheel, a 3D Album Flow carousel, a split-screen menu and a Now Playing screen. It plays the music stored on the phone, works fully offline, and has no ads, accounts or tracking.',
+  role: 'My own app, developed end to end.',
+  inside: [
+    'Everything on screen is custom-drawn in Jetpack Compose, with no XML layouts',
+    'A touch wheel that turns finger movement into scroll steps, with haptics, click sounds and hold-to-seek',
+    'Album Flow: every cover projected through a 3D camera, with reflections on a glossy floor',
+    'Background playback on Media3 ExoPlayer with a media session: notification, lock screen and Bluetooth buttons',
+    'A library built from MediaStore: albums, artists, genres, composers, playlists, audiobooks and podcasts',
+    'Any colour for the device, wheel and buttons, textures and shadows, and a light or dark screen',
+  ],
+  readouts: [
+    ['Language', 'Kotlin'],
+    ['UI', 'Jetpack Compose'],
+    ['Playback', 'Media3 ExoPlayer'],
+    ['Runs on', 'Android 8.0 and newer'],
+  ],
+  tags: ['Kotlin', 'Jetpack Compose', 'Media3 ExoPlayer', 'MediaStore', 'Android'],
+}
