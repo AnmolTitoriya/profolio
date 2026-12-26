@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import shopShot from '../assets/work/ipaudiophile-shop.webp'
 import homeShot from '../assets/work/ipaudiophile-home.webp'
 import { ArrowIcon, DownloadIcon } from './Icons'
@@ -18,16 +18,14 @@ const BANDS = [
   [0.49, 0.28], [0.88, 0.16], [0.57, 0.04], [0.69, 0.24], [0.45, 0.18], [0.8, 0.1],
 ]
 
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const onChange = () => setReduced(query.matches)
-    query.addEventListener('change', onChange)
-    return () => query.removeEventListener('change', onChange)
-  }, [])
-  return reduced
+const motionQuery = () => window.matchMedia('(prefers-reduced-motion: reduce)')
+function onMotionChange(notify) {
+  const query = motionQuery()
+  query.addEventListener('change', notify)
+  return () => query.removeEventListener('change', notify)
 }
+// The last argument is the value in the prerendered HTML, where there is no window.
+const usePrefersReducedMotion = () => useSyncExternalStore(onMotionChange, () => motionQuery().matches, () => false)
 
 const navLinks = [
   { href: '#about', label: 'About' },

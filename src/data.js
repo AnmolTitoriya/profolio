@@ -5,6 +5,8 @@ export const profile = {
   title: '.NET Engineer | AWS | Angular / React | System Design',
   tagline:
     "I build .NET APIs and event-driven systems on AWS for healthcare, finance and logistics clients.",
+  // Who this is, in one sentence: search engines and AI assistants quote it, and it tells this Anmol Titoriya from others.
+  intro: 'Anmol Titoriya is a .NET engineer based in Dehradun, India, and the founder of ipAudiophile, a marketplace for music players and hi-fi gear.',
   about:
     "I'm a .NET engineer with 7 years of professional experience, 5 of them in software engineering, building REST APIs, event-driven integrations, and cloud services. Most of my production work runs on AWS: Lambda functions, API Gateway, SQS and SNS, S3, ECS and ECR, and RDS for SQL Server, provisioned with Terraform and CDK. I also build the Angular and React frontends, review code and mentor junior engineers. Outside work I did the full system design for ipAudiophile and ipAudioPlayer, and built their UIs with AI tools. Immediate joiner, open to Noida/NCR, Bengaluru, and remote roles.",
   focusAreas: [
@@ -25,6 +27,12 @@ export const profile = {
     github: 'https://github.com/AnmolTitoriya',
     linkedin: 'https://www.linkedin.com/in/anmoltitoriya/',
   },
+  // More profiles of the same person, for the structured data only (the ones ipaudiophile.in/about lists, and the community profile).
+  sameAs: [
+    'https://ipaudiophile.in/u/anmoltitoriya',
+    'https://www.instagram.com/anmoltitoria',
+    'https://x.com/anmoltitoria',
+  ],
 }
 
 export const experience = [

@@ -14,6 +14,7 @@ export default function About({ profile, education }) {
       <div className="wrap about">
         <div>
           <SectionTitle id="about-title">About</SectionTitle>
+          <p className="about__text">{profile.intro}</p>
           <p className="about__text">{profile.about}</p>
           <h3 className="mono" style={{ margin: '4.8rem 0 0', color: 'var(--muted)' }}>
             What I focus on

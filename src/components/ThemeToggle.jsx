@@ -1,18 +1,17 @@
-import { useEffect, useState } from 'react'
+import { useSyncExternalStore } from 'react'
 import { MoonIcon, SunIcon } from './Icons'
 
 // index.html sets data-theme before the first paint (saved choice, else the device setting), so there is no flash.
 const currentTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 
-export default function ThemeToggle({ className }) {
-  const [theme, setTheme] = useState(currentTheme)
+function onThemeChange(notify) {
+  window.addEventListener('themechange', notify)
+  return () => window.removeEventListener('themechange', notify)
+}
 
-  // Two toggles exist (hero and the now-playing bar); keep them in step.
-  useEffect(() => {
-    const sync = () => setTheme(currentTheme())
-    window.addEventListener('themechange', sync)
-    return () => window.removeEventListener('themechange', sync)
-  }, [])
+export default function ThemeToggle({ className }) {
+  // Two toggles exist (hero and the now-playing bar); both follow the same event. The prerendered HTML assumes dark.
+  const theme = useSyncExternalStore(onThemeChange, currentTheme, () => 'dark')
 
   function toggle() {
     const next = theme === 'light' ? 'dark' : 'light'

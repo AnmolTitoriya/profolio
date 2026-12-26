@@ -1,7 +1,7 @@
 export default function Footer({ profile }) {
   return (
     <footer className="footer mono">
-      <span>
+      <span suppressHydrationWarning>
         &copy; {new Date().getFullYear()} {profile.name}.
       </span>
       <nav aria-label="Elsewhere">
